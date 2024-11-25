@@ -64,25 +64,12 @@
 	</div>
   <script type="speculationrules">
       {
-        "prefetch": [
-          {
-            "source": "document",
-            "where": {
-              "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/meet" } }
-              ]
-            },
-            "eagerness": "eager"
-          }
-        ],
         "prerender": [
           {
             "source": "document",
             "where": {
               "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/meet" } }
+                { "href_matches": "/*" }
               ]
             },
             "eagerness": "moderate"

@@ -25,7 +25,7 @@ fastify.get("/", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/index.hbs", params);
-  // reply.header("cross-origin-opener-policy", "same-origin");
+  reply.header("cross-origin-opener-policy", "same-origin");
   return reply;
 });
 
@@ -33,7 +33,7 @@ fastify.get("/detail2.html", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/detail2.hbs", params);
-  // reply.header("cross-origin-opener-policy", "same-origin");
+  reply.header("cross-origin-opener-policy", "same-origin");
   return reply;
 });
 
@@ -41,7 +41,7 @@ fastify.get("/detail.html", function (request, reply) {
   let params = {};
 
   reply.view("/src/pages/detail.hbs", params);
-  // reply.header("cross-origin-opener-policy", "same-origin");
+  reply.header("cross-origin-opener-policy", "same-origin");
   return reply;
 });
 
