@@ -24,7 +24,7 @@ fastify.register(require("@fastify/view"), {
 fastify.get("/", function (request, reply) {
   let params = {};
 
-  if (!request.query.noPrerender) {
+  if (!request.query.noprerender) {
     params.specRules = `<script type="speculationrules">
       {
         "prerender": [
