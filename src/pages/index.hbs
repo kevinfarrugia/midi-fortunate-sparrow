@@ -62,20 +62,6 @@
 			<p>⚠️ Your browser does not support the Navigation API. A workaround using <code>localStorage</code> is used to pass the <code>transitionType</code> from one page to the other.</p>
 		</div>
 	</div>
-  <script type="speculationrules">
-      {
-        "prerender": [
-          {
-            "source": "document",
-            "where": {
-              "and": [
-                { "href_matches": "/*" }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ]
-      }
-  </script>
+  {{{ specRules }}}
 </body>
 </html>

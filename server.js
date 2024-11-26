@@ -24,6 +24,24 @@ fastify.register(require("@fastify/view"), {
 fastify.get("/", function (request, reply) {
   let params = {};
 
+  if (!request.query.noPrerender) {
+    params.specRules = `<script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "and": [
+                { "href_matches": "/*" }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+  </script>`;
+  }
+
   reply.view("/src/pages/index.hbs", params);
   reply.header("cross-origin-opener-policy", "same-origin");
   return reply;
