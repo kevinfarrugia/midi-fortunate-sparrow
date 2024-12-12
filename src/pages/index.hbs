@@ -1,67 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Messages: Overview</title>
-	<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-	<div id="home" class="view">
-		<h1><a href="./">🏠</a> Home</h1>
-		<div class="col">
-			<ul class="messages">
-				<li>
-					<a href="detail2.html">
-						<img src="https://cdn.glitch.com/c62efef6-1e75-45cf-b248-afeccdda9477%2Fillustration.svg?v=1618196069568" alt="Avatar of Bramus" width="100" height="100">
-						<div>
-							<div class="author">Bramus</div>
-							<div class="content">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
-						</div>
-					</a>
-				</li>
-				<li>
-					<a href="detail.html">
-						<img src="https://cdn.glitch.com/c62efef6-1e75-45cf-b248-afeccdda9477%2Fillustration.svg?v=1618196069568" alt="Avatar of Bramus" width="100" height="100">
-						<div>
-							<div class="author">Bramus</div>
-							<div class="content">Integer id lacus orci. Vestibulum egestas commodo sagittis. Nulla placerat neque quis nisl rhoncus congue. Mauris viverra, nibh a commodo venenatis, nisi ipsum lobortis purus, sed placerat sapien tellus vitae dui.</div>
-						</div>
-					</a>
-				</li>
-				<li>
-					<a href="detail.html">
-						<img src="https://cdn.glitch.com/c62efef6-1e75-45cf-b248-afeccdda9477%2Fillustration.svg?v=1618196069568" alt="Avatar of Bramus" width="100" height="100">
-						<div>
-							<div class="author">Bramus</div>
-							<div class="content">Sed dapibus fringilla nibh. Donec aliquam libero nec rhoncus vehicula. Integer a magna posuere nisl scelerisque tristique.</div>
-						</div>
-					</a>
-				</li>
-				<li>
-					<a href="detail.html">
-						<img src="https://cdn.glitch.com/c62efef6-1e75-45cf-b248-afeccdda9477%2Fillustration.svg?v=1618196069568" alt="Avatar of Bramus" width="100" height="100">
-						<div>
-							<div class="author">Bramus</div>
-							<div class="content">Aenean suscipit, leo sed malesuada vehicula, ante est consequat neque, vel congue elit nibh quis tellus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut maximus, nunc sit amet semper venenatis, ex urna pulvinar tortor, id scelerisque augue leo sed ligula.</div>
-						</div>
-					</a>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<div class="warnings">
-		<div class="warning warning--info" data-reason="prefers-reduced-motion">
-			<p>ℹ️ You have <code>prefers-reduced-motion: reduce</code> enabled. As a result you won’t get to see a transition.</p>
-		</div>
-		<div class="warning" data-reason="cross-document-view-transitions">
-			<p>⚠️ For this demo to work your browser needs to support Cross-Document View Transitions, which is not the case. As a result you won’t get to see a transition.</p>
-		</div>
-		<div class="warning warning--info" data-reason="navigation-api">
-			<p>⚠️ Your browser does not support the Navigation API. A workaround using <code>localStorage</code> is used to pass the <code>transitionType</code> from one page to the other.</p>
-		</div>
-	</div>
-  {{{ specRules }}}
-</body>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LCP candidate: Missing image</title>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <div>
+        <h2>Hello, World!</h2>
+        <img
+          id="image-01"
+          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+          alt="Photograph of buildings"
+          width="150"
+          height="275"
+        />
+        <img
+          id="image-02"
+          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965221"
+          alt="Photograph of buildings"
+          width="300"
+          height="450"
+        />
+      </div>
+    </main>
+    <script>
+      const image02 = document.getElementById("image-02");
+
+      setTimeout(() => {
+        image02.remove();
+      }, 1500);  
+    </script>
+  </body>
 </html>
