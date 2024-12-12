@@ -19,47 +19,46 @@ fastify.register(require("@fastify/view"), {
     handlebars: Handlebars,
   },
 });
+
+// create a proxy to direct requests to /images to cdn.glitch.global
+fastify.register(require("@fastify/http-proxy"), {
+  upstream: "https://cdn.glitch.global/defc60de-91f4-447a-9dff-27d7d89d2a91/",
+  prefix: "/images",
+  disableCache: true,
+  
+  // add a 200 millisecond delay
+  preHandler: async function (_req, _res, next) {
+    await delay(200);
+    next();
+  }
+});
 /** end: configure fastly **/
 
 fastify.get("/", function (request, reply) {
   let params = {};
 
-  if (!request.query.noprerender) {
-    params.specRules = `<script type="speculationrules">
-      {
-        "prerender": [
-          {
-            "source": "document",
-            "where": {
-              "and": [
-                { "href_matches": "/*" }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ]
-      }
-  </script>`;
-  }
-
   reply.view("/src/pages/index.hbs", params);
-  reply.header("cross-origin-opener-policy", "same-origin");
   return reply;
 });
 
-fastify.get("/detail2.html", function (request, reply) {
+fastify.get("/inverse", function (request, reply) {
   let params = {};
 
-  reply.view("/src/pages/detail2.hbs", params);
-  reply.header("cross-origin-opener-policy", "same-origin");
+  reply.view("/src/pages/inverse.hbs", params);
   return reply;
 });
 
-fastify.get("/detail.html", function (request, reply) {
+fastify.get("/no-tao", function (request, reply) {
   let params = {};
 
-  reply.view("/src/pages/detail.hbs", params);
-  reply.header("cross-origin-opener-policy", "same-origin");
+  reply.view("/src/pages/no-tao.hbs", params);
+  return reply;
+});
+
+fastify.get("/text-lcp", function (request, reply) {
+  let params = {};
+
+  reply.view("/src/pages/text-lcp.hbs", params);
   return reply;
 });
 

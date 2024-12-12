@@ -13,14 +13,14 @@
         <h2>Hello, World!</h2>
         <img
           id="image-01"
-          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+          src="/images/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
           alt="Photograph of buildings"
           width="150"
           height="275"
         />
         <img
           id="image-02"
-          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965221"
+          src="/images/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965221"
           alt="Photograph of buildings"
           width="300"
           height="450"
@@ -30,9 +30,11 @@
     <script>
       const image02 = document.getElementById("image-02");
 
-      setTimeout(() => {
-        image02.remove();
-      }, 1500);  
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          image02.remove();
+        }, 1000);  
+      });
     </script>
   </body>
 </html>
