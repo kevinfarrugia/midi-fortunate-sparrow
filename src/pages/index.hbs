@@ -24,6 +24,7 @@
           alt="Photograph of buildings"
           width="300"
           height="450"
+          style="display:none"
         />
       </div>
     </main>
@@ -32,8 +33,14 @@
 
       requestAnimationFrame(() => {
         setTimeout(() => {
-          image02.remove();
-        }, 1000);  
+          image02.style.display = "block";          
+          
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              image02.remove();
+            });
+          });
+        });
       });
     </script>
   </body>

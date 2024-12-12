@@ -20,12 +20,19 @@
       </div>
     </main>
     <script>
-      const text = document.getElementById("text-02");
+      const text01 = document.getElementById("text-01");
+      const text02 = document.getElementById("text-02");
 
       requestAnimationFrame(() => {
         setTimeout(() => {
-          text.remove();
-        }, 1000);  
+          text02.remove();
+          
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              text01.remove();
+            }, 100);  
+          });
+        }, 100);  
       });
     </script>
   </body>
